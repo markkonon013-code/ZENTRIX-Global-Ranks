@@ -127,6 +127,9 @@ class Rank extends AbstractController
                 'department' => '',
                 'display_order' => 0,
                 'css_class' => '',
+                'description' => '',
+                'color' => '#5B8CFF',
+                'banner_url' => '',
                 'is_active' => 1
             ],
             'mode' => 'add'
@@ -194,7 +197,10 @@ class Rank extends AbstractController
             'rank_code' => 'str',
             'department' => 'str',
             'display_order' => 'int',
-            'css_class' => 'str'
+            'css_class' => 'str',
+            'description' => 'str',
+            'color' => 'str',
+            'banner_url' => 'str'
         ]);
 
         if ($includeStatus)
