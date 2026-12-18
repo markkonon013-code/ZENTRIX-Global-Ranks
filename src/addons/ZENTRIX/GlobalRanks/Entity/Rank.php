@@ -25,5 +25,7 @@ class Rank extends \XF\Mvc\Entity\Entity
 
         $structure->getters = [];
         $structure->relations = [];
+
+        return $structure;
     }
 }
