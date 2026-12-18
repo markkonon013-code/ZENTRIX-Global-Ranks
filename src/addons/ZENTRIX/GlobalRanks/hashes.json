@@ -1,6 +1,6 @@
 {
-    "src/addons/ZENTRIX/GlobalRanks/addon.json": "4654bc692275c84e2bdc0f3f08c22b9e1d2de71b8e6216545a826b9bfa210a40",
-    "src/addons/ZENTRIX/GlobalRanks/Setup.php": "a839ed9d2381ae8f5cae26c7aa7ca839775ad97342f13c29e2d796d0758c0377",
+    "src/addons/ZENTRIX/GlobalRanks/addon.json": "cfbb5f8d8a9f2c25718ac7a77b5970f7581bb9e5276c85031f8fce77031459b1",
+    "src/addons/ZENTRIX/GlobalRanks/Setup.php": "9847778f246d3e7f9297245a8c24874180d6290bfe44636fc62ea7eb8cb5accb",
     "src/addons/ZENTRIX/GlobalRanks/README-RU.md": "f1a1f0dd20969525f4fd24c55aeb4236c7505516c04153f45c4635b20568a123",
     "src/addons/ZENTRIX/GlobalRanks/Entity/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "src/addons/ZENTRIX/GlobalRanks/_data/templates.xml": "3c3afe4c82f024956f1e77e1be7c477b566316c6b40211aa568982da934b785f",
