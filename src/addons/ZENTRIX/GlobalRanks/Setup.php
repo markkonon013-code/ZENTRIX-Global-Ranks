@@ -1,11 +1,11 @@
 <?php
 
-namespace ZENTRIX\\GlobalRanks;
+namespace ZENTRIX\GlobalRanks;
 
-use XF\\AddOn\\AbstractSetup;
-use XF\\Db\\Schema\\Alter;
-use XF\\Db\\Schema\\Create;
-use ZENTRIX\\GlobalRanks\\Setup\\RankCatalog;
+use XF\AddOn\AbstractSetup;
+use XF\Db\Schema\Alter;
+use XF\Db\Schema\Create;
+use ZENTRIX\GlobalRanks\Setup\RankCatalog;
 
 class Setup extends AbstractSetup
 {
@@ -48,7 +48,7 @@ class Setup extends AbstractSetup
 
     protected function ensureAdminNavigation()
     {
-        $em = \\XF::em();
+        $em = \XF::em();
 
         if ($em->find('XF:AdminNavigation', 'zentrixGlobalRanks'))
         {
