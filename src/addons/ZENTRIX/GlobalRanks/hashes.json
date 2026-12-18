@@ -10,7 +10,7 @@
     "src/addons/ZENTRIX/GlobalRanks/Repository/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "src/addons/ZENTRIX/GlobalRanks/Admin/Controller/Rank.php": "8755057cfd6bdeef83573742dc03625194af824127425a9f5c939cb13708a70a",
     "src/addons/ZENTRIX/GlobalRanks/Pub/Controller/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "src/addons/ZENTRIX/GlobalRanks/Entity/Rank.php": "61bf63be73967e2b92ed3a5584bb4578510949db96a07bbc97a03e521cf35022",
+    "src/addons/ZENTRIX/GlobalRanks/Entity/Rank.php": "5efb9343f66d2de3540a4d7b355c425859c6ea375f72083a49c9e86811659e15",
     "src/addons/ZENTRIX/GlobalRanks/Repository/Rank.php": "b8d937b595e7e5748edad3394449464fcda7b37b191d9e43f0261a228d48286e",
     "src/addons/ZENTRIX/GlobalRanks/Service/RankManager.php": "7f0330ceba11e6fcec8314c9edc4444e31e4619fa89a30607bbcf9182951218e"
 }
