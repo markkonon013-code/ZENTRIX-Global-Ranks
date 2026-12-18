@@ -2,6 +2,7 @@
 
 namespace ZENTRIX\GlobalRanks;
 
+use XF\Mvc\Entity\Entity;
 use XF\Mvc\Entity\Manager;
 use XF\Mvc\Entity\Structure;
 
@@ -11,7 +12,7 @@ class Listener
     {
         $structure->relations['ZentrixRankAssignments'] = [
             'entity' => 'ZENTRIX\GlobalRanks:RankUser',
-            'type' => Structure::TO_MANY,
+            'type' => Entity::TO_MANY,
             'conditions' => 'user_id',
             'order' => 'assigned_date'
         ];
