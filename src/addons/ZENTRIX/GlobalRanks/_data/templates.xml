@@ -3,6 +3,7 @@
     <template type="admin" title="zentrix_globalranks_list" version_id="1010070" version_string="1.1.0"><![CDATA[
 <xf:title>ZENTRIX Global Ranks</xf:title>
 <xf:pageaction>
+    <xf:button href="{{ link('zentrix-ranks/assign') }}" icon="add">Назначить ранг</xf:button>
     <xf:button href="{{ link('zentrix-ranks/add') }}" icon="add">Добавить ранг</xf:button>
 </xf:pageaction>
 
@@ -63,5 +64,42 @@
         <xf:submitrow submit="Сохранить" />
     </div>
 </xf:form>
+    ]]></template>
+    <template type="admin" title="zentrix_globalranks_assign" version_id="1010070" version_string="1.1.0"><![CDATA[
+<xf:title>Управление назначениями рангов</xf:title>
+<div class="block">
+    <div class="block-container">
+        <div class="block-header">Назначить ранг пользователю</div>
+        <xf:form action="{{ link('zentrix-ranks/assign') }}" class="block">
+            <div class="block-body">
+                <xf:numberboxrow name="target_user_id" label="ID пользователя" required="true" min="1" />
+                <xf:selectrow name="rank_id" label="Ранг" required="true">
+                    <xf:foreach loop="$ranks" value="$rank">
+                        <xf:option value="{$rank.rank_id}">{$rank.title} ({$rank.rank_code})</xf:option>
+                    </xf:foreach>
+                </xf:selectrow>
+                <xf:textboxrow name="reason" label="Причина (необязательно)" maxlength="255" />
+            </div>
+            <xf:submitrow submit="Назначить" />
+        </xf:form>
+    </div>
+</div>
+<div class="block">
+    <div class="block-container">
+        <div class="block-header">Снять ранг с пользователя</div>
+        <xf:form action="{{ link('zentrix-ranks/unassign') }}" class="block">
+            <div class="block-body">
+                <xf:numberboxrow name="target_user_id" label="ID пользователя" required="true" min="1" />
+                <xf:selectrow name="rank_id" label="Ранг" required="true">
+                    <xf:foreach loop="$ranks" value="$rank">
+                        <xf:option value="{$rank.rank_id}">{$rank.title} ({$rank.rank_code})</xf:option>
+                    </xf:foreach>
+                </xf:selectrow>
+                <xf:textboxrow name="reason" label="Причина (необязательно)" maxlength="255" />
+            </div>
+            <xf:submitrow submit="Снять ранг" />
+        </xf:form>
+    </div>
+</div>
     ]]></template>
 </templates>
