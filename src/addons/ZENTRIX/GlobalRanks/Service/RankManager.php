@@ -164,6 +164,9 @@ class RankManager extends \XF\Service\AbstractService
         $rankCode = strtoupper(trim((string)($input['rank_code'] ?? '')));
         $department = trim((string)($input['department'] ?? ''));
         $cssClass = trim((string)($input['css_class'] ?? ''));
+        $description = trim((string)($input['description'] ?? ''));
+        $color = strtoupper(trim((string)($input['color'] ?? '#5B8CFF')));
+        $bannerUrl = trim((string)($input['banner_url'] ?? ''));
         $displayOrder = (int)($input['display_order'] ?? 0);
 
         if ($title === '' || mb_strlen($title, 'UTF-8') > 100)
@@ -186,13 +189,36 @@ class RankManager extends \XF\Service\AbstractService
         {
             throw new \InvalidArgumentException('Приоритет не может быть отрицательным.');
         }
+        if (mb_strlen($description, 'UTF-8') > 500)
+        {
+            throw new \InvalidArgumentException('Описание не должно превышать 500 символов.');
+        }
+        if (!preg_match('/^#[0-9A-F]{6}$/', $color))
+        {
+            throw new \InvalidArgumentException('Цвет должен быть указан в HEX-формате, например #5B8CFF.');
+        }
+        if ($bannerUrl !== '')
+        {
+            $scheme = parse_url($bannerUrl, PHP_URL_SCHEME);
+            if (!filter_var($bannerUrl, FILTER_VALIDATE_URL) || strtolower((string)$scheme) !== 'https')
+            {
+                throw new \InvalidArgumentException('Ссылка на баннер должна быть корректным HTTPS URL.');
+            }
+            if (mb_strlen($bannerUrl, 'UTF-8') > 500)
+            {
+                throw new \InvalidArgumentException('Ссылка на баннер не должна превышать 500 символов.');
+            }
+        }
 
         $data = [
             'title' => $title,
             'rank_code' => $rankCode,
             'department' => $department,
             'display_order' => $displayOrder,
-            'css_class' => $cssClass
+            'css_class' => $cssClass,
+            'description' => $description,
+            'color' => $color,
+            'banner_url' => $bannerUrl
         ];
         if ($includeStatus)
         {
