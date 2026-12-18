@@ -16,6 +16,6 @@
     "src/addons/ZENTRIX/GlobalRanks/Setup/RankCatalog.php": "de162b610798029466fe17fb2058a9f951f1b0851c3c9327f6de496eda6a9ec5",
     "src/addons/ZENTRIX/GlobalRanks/Listener.php": "60a3fcb8ba823ea71165a219e5dec9d56f59066cf93d9ded46192a9951f1ff47",
     "src/addons/ZENTRIX/GlobalRanks/_data/code_event_listeners.xml": "3856b776871e2c093ad6a0bb4ba92e73779df354064f5bf9ada557786c807e50",
-    "src/addons/ZENTRIX/GlobalRanks/_data/template_modifications.xml": "45aea8dd3007edb987651c8910ab3a14cd4746c9072cb343f544b357d305c8a4",
+    "src/addons/ZENTRIX/GlobalRanks/_data/template_modifications.xml": "c3528325193d3bc9fb6c77c6f86f2c3ad87873f8a67f890cf860582a24d76e86",
     "src/addons/ZENTRIX/GlobalRanks/Entity/RankUser.php": "b13f3f4e53b36ef07f9afa9429375ebec04815208db868e1cc4cb14af47e14cc"
 }
