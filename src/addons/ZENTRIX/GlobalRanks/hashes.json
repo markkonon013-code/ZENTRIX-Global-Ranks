@@ -1,5 +1,5 @@
 {
-    "src/addons/ZENTRIX/GlobalRanks/addon.json": "64f19a8167790e561329ed19eed0b00f9f2de410125b75c942f8265fa2818ae1",
+    "src/addons/ZENTRIX/GlobalRanks/addon.json": "0913de7d1850c95d657f4553e29855c3a7a062fcf65878b40bfa3258dc745584",
     "src/addons/ZENTRIX/GlobalRanks/Setup.php": "a839ed9d2381ae8f5cae26c7aa7ca839775ad97342f13c29e2d796d0758c0377",
     "src/addons/ZENTRIX/GlobalRanks/README-RU.md": "4a0c465277354d820bfbf8c291c1299b48f1384fa46e297ed244706ebd69d043",
     "src/addons/ZENTRIX/GlobalRanks/Entity/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -20,5 +20,5 @@
     "src/addons/ZENTRIX/GlobalRanks/Entity/RankUser.php": "b13f3f4e53b36ef07f9afa9429375ebec04815208db868e1cc4cb14af47e14cc",
     "src/addons/ZENTRIX/GlobalRanks/_data/class_extensions.xml": "403462f5471e06bfcb9ede433d5132b7e914c2507b230c0108084dcbc0d1e601",
     "src/addons/ZENTRIX/GlobalRanks/XF/Pub/Controller/Thread.php": "87630881b755b2aeca4443bafe291d1c0d5016f8a6a95112946b5b46fde4affa",
-    "src/addons/ZENTRIX/GlobalRanks/_data/phrases.xml": "afb1a72bb6e6f2778977804e273a42c822cc68f1ceba132c63b2faa79ae30159"
+    "src/addons/ZENTRIX/GlobalRanks/_data/phrases.xml": "7b60918360b1fdd01c607250bb5f9be7d8adc7b664e6dbec46390fe7e2c174ab"
 }
