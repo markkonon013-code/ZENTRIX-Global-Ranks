@@ -31,6 +31,28 @@ class Setup extends AbstractSetup
             $table->addKey('display_order', 'display_order');
         });
 
+        $this->createRankUserTable();
+
+        $this->createRankLogTable();
+        RankCatalog::seed($sm);
+    }
+
+    public function upgrade(array $stepParams = [])
+    {
+        $this->addRankDisplayColumns();
+        $this->createRankUserTable();
+        $this->createRankLogTable();
+        RankCatalog::seed($this->schemaManager());
+    }
+
+    protected function createRankUserTable()
+    {
+        $sm = $this->schemaManager();
+        if ($sm->tableExists('xf_zentrix_rank_user'))
+        {
+            return;
+        }
+
         $sm->createTable('xf_zentrix_rank_user', function (Create $table)
         {
             $table->addColumn('user_id', 'int')->unsigned();
@@ -40,16 +62,6 @@ class Setup extends AbstractSetup
             $table->addPrimaryKey(['user_id', 'rank_id']);
             $table->addKey('rank_id');
         });
-
-        $this->createRankLogTable();
-        RankCatalog::seed($sm);
-    }
-
-    public function upgrade(array $stepParams = [])
-    {
-        $this->addRankDisplayColumns();
-        $this->createRankLogTable();
-        RankCatalog::seed($this->schemaManager());
     }
 
     protected function addRankDisplayColumns()
