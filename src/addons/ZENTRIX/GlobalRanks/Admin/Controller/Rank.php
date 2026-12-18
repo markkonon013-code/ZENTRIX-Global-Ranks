@@ -3,7 +3,7 @@
 namespace ZENTRIX\GlobalRanks\Admin\Controller;
 
 use XF\Admin\Controller\AbstractController;
-use ZENTRIX\GlobalRanks\Entity\Rank;
+use ZENTRIX\GlobalRanks\Entity\Rank as RankEntity;
 
 class Rank extends AbstractController
 {
@@ -54,7 +54,7 @@ class Rank extends AbstractController
     public function actionEdit()
     {
         $rankId = $this->filter('rank_id', 'uint');
-        /** @var Rank|null $rank */
+        /** @var RankEntity|null $rank */
         $rank = $this->repository('ZENTRIX\GlobalRanks:Rank')
             ->findRankById($rankId)
             ->fetchOne();
