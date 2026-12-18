@@ -1,16 +1,16 @@
 {
     "src/addons/ZENTRIX/GlobalRanks/addon.json": "d0a143680bd3539ce10aab2a00323df9bd8cb3a2da8178e9ad21bdc0e5f84416",
-    "src/addons/ZENTRIX/GlobalRanks/Setup.php": "07f372952e2892a808508f9798817ac9ade1a375e5fc15e6555ad3c8b8976e9f",
+    "src/addons/ZENTRIX/GlobalRanks/Setup.php": "ed28d83d937603f93a1a5edf8658d457fe4f344de6b2bbddfdc045883e3a0aca",
     "src/addons/ZENTRIX/GlobalRanks/README-RU.md": "1ad4b6f7abf14d6b417e3f293ac77a3d644a0969ce338b3d94247b86f5723aa3",
     "src/addons/ZENTRIX/GlobalRanks/Entity/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "src/addons/ZENTRIX/GlobalRanks/_data/templates.xml": "4f440fc370ed475c4944d3b0000baec0eb07dab398819b3a917cc22032b691d7",
+    "src/addons/ZENTRIX/GlobalRanks/_data/templates.xml": "7679352d668f2a20fa952f0817f7d67c13f12bb4ba0ecee124f3c5e504d334d9",
     "src/addons/ZENTRIX/GlobalRanks/_data/routes.xml": "76cf1a048f4e01fc0cb88141c916a02e4c145fabac96b8ce05b23e90d5802260",
     "src/addons/ZENTRIX/GlobalRanks/_data/admin_navigation.xml": "b3ffb738495df1ffe8e4acb3c6e97c9633567211e0038d4e8dd7bf3ae7f43d75",
     "src/addons/ZENTRIX/GlobalRanks/Service/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "src/addons/ZENTRIX/GlobalRanks/Repository/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "src/addons/ZENTRIX/GlobalRanks/Admin/Controller/Rank.php": "9d776f368f126f74cd337ec5801ce5943549654b6c20d7b7806679e291151a2d",
+    "src/addons/ZENTRIX/GlobalRanks/Admin/Controller/Rank.php": "1df4b5857194fe26ebe04f196e4815bea2257036a7e891cdb6f29b8e4187e33a",
     "src/addons/ZENTRIX/GlobalRanks/Pub/Controller/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "src/addons/ZENTRIX/GlobalRanks/Entity/Rank.php": "5efb9343f66d2de3540a4d7b355c425859c6ea375f72083a49c9e86811659e15",
+    "src/addons/ZENTRIX/GlobalRanks/Entity/Rank.php": "6730347d7b0986d3eb7c2800b39e85e42297b6b3fbab5f8bbe425de0db1e085e",
     "src/addons/ZENTRIX/GlobalRanks/Repository/Rank.php": "b8d937b595e7e5748edad3394449464fcda7b37b191d9e43f0261a228d48286e",
-    "src/addons/ZENTRIX/GlobalRanks/Service/RankManager.php": "b85f216c9c40fe0407577f0008eef4eb96fc54fa35032d1727dffd580ffeacec"
+    "src/addons/ZENTRIX/GlobalRanks/Service/RankManager.php": "762739c1289abdb30eff71f61e2059ef0268c183806023eab740f8751fd724c1"
 }
