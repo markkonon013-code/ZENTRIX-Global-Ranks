@@ -5,6 +5,7 @@ namespace ZENTRIX\GlobalRanks;
 use XF\AddOn\AbstractSetup;
 use XF\Db\Schema\Alter;
 use XF\Db\Schema\Create;
+use ZENTRIX\GlobalRanks\Setup\RankCatalog;
 
 class Setup extends AbstractSetup
 {
@@ -41,12 +42,14 @@ class Setup extends AbstractSetup
         });
 
         $this->createRankLogTable();
+        RankCatalog::seed($sm);
     }
 
     public function upgrade(array $stepParams = [])
     {
         $this->addRankDisplayColumns();
         $this->createRankLogTable();
+        RankCatalog::seed($this->schemaManager());
     }
 
     protected function addRankDisplayColumns()
