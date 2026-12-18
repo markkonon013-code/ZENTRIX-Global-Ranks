@@ -3,6 +3,7 @@
     <template type="admin" title="zentrix_globalranks_list" version_id="1010070" version_string="1.1.0"><![CDATA[
 <xf:title>ZENTRIX Global Ranks</xf:title>
 <xf:pageaction>
+    <xf:button href="{{ link('zentrix-ranks/log') }}" icon="history">Журнал действий</xf:button>
     <xf:button href="{{ link('zentrix-ranks/assign') }}" icon="add">Назначить ранг</xf:button>
     <xf:button href="{{ link('zentrix-ranks/add') }}" icon="add">Добавить ранг</xf:button>
 </xf:pageaction>
@@ -99,6 +100,37 @@
             </div>
             <xf:submitrow submit="Снять ранг" />
         </xf:form>
+    </div>
+</div>
+    ]]></template>
+    <template type="admin" title="zentrix_globalranks_log" version_id="1010070" version_string="1.1.0"><![CDATA[
+<xf:title>Журнал действий ZENTRIX Global Ranks</xf:title>
+<div class="block">
+    <div class="block-container">
+        <div class="block-header">Последние 100 действий</div>
+        <div class="block-body">
+            <xf:if is="$logs">
+                <xf:foreach loop="$logs" value="$log">
+                    <div class="block-row">
+                        <div class="contentRow">
+                            <div class="contentRow-main">
+                                <strong>{$log.rank_title}</strong> ({$log.rank_code})
+                                <div class="contentRow-lesser">
+                                    Действие: {$log.action} · Пользователь ID: {$log.target_user_id}
+                                    · Администратор ID: {$log.performed_by}
+                                </div>
+                                <div class="contentRow-lesser">
+                                    Дата: {{ date_time($log.log_date) }}
+                                    <xf:if is="$log.reason"> · Причина: {$log.reason}</xf:if>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </xf:foreach>
+            <xf:else />
+                <div class="blockMessage">Записей пока нет.</div>
+            </xf:if>
+        </div>
     </div>
 </div>
     ]]></template>
