@@ -20,34 +20,51 @@ class Rank extends AbstractController
 
     public function actionLog()
     {
-        $logs = \\XF::db()->fetchAll('SELECT * FROM xf_zentrix_rank_log ORDER BY log_date DESC, log_id DESC LIMIT 100');
+        $logs = \XF::db()->fetchAll(
+            'SELECT * FROM xf_zentrix_rank_log ORDER BY log_date DESC, log_id DESC LIMIT 100'
+        );
+
         return $this->view('XF:Empty', 'zentrix_globalranks_log', ['logs' => $logs]);
     }
 
     public function actionAssign()
     {
-        $ranks = $this->repository('ZENTRIX\\GlobalRanks:Rank')->findRanksForList()->fetch();
+        $ranks = $this->repository('ZENTRIX\GlobalRanks:Rank')
+            ->findRanksForList()
+            ->fetch();
+
         if ($this->isPost())
         {
             $this->assertPostOnly();
             $rankId = $this->filter('rank_id', 'uint');
             $userId = $this->filter('target_user_id', 'uint');
             $reason = $this->filter('reason', 'str');
-            $rank = $this->repository('ZENTRIX\\GlobalRanks:Rank')->findRankById($rankId)->fetchOne();
+            $rank = $this->repository('ZENTRIX\GlobalRanks:Rank')
+                ->findRankById($rankId)
+                ->fetchOne();
+
             if (!$rank)
             {
                 return $this->notFound();
             }
+
             try
             {
-                $this->service('ZENTRIX\\GlobalRanks:RankManager')->assignRankToUser($userId, $rank, (int)\\XF::visitor()->user_id, $reason);
+                $this->service('ZENTRIX\GlobalRanks:RankManager')->assignRankToUser(
+                    $userId,
+                    $rank,
+                    (int)\XF::visitor()->user_id,
+                    $reason
+                );
             }
-            catch (\\InvalidArgumentException $e)
+            catch (\InvalidArgumentException $e)
             {
                 return $this->error($e->getMessage());
             }
+
             return $this->redirect($this->buildLink('zentrix-ranks'));
         }
+
         return $this->view('XF:Empty', 'zentrix_globalranks_assign', ['ranks' => $ranks]);
     }
 
@@ -57,19 +74,29 @@ class Rank extends AbstractController
         $rankId = $this->filter('rank_id', 'uint');
         $userId = $this->filter('target_user_id', 'uint');
         $reason = $this->filter('reason', 'str');
-        $rank = $this->repository('ZENTRIX\\GlobalRanks:Rank')->findRankById($rankId)->fetchOne();
+        $rank = $this->repository('ZENTRIX\GlobalRanks:Rank')
+            ->findRankById($rankId)
+            ->fetchOne();
+
         if (!$rank)
         {
             return $this->notFound();
         }
+
         try
         {
-            $this->service('ZENTRIX\\GlobalRanks:RankManager')->removeRankFromUser($userId, $rank, (int)\\XF::visitor()->user_id, $reason);
+            $this->service('ZENTRIX\GlobalRanks:RankManager')->removeRankFromUser(
+                $userId,
+                $rank,
+                (int)\XF::visitor()->user_id,
+                $reason
+            );
         }
-        catch (\\InvalidArgumentException $e)
+        catch (\InvalidArgumentException $e)
         {
             return $this->error($e->getMessage());
         }
+
         return $this->redirect($this->buildLink('zentrix-ranks'));
     }
 
