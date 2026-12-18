@@ -1,11 +1,11 @@
 <?php
 
-namespace ZENTRIX\GlobalRanks;
+namespace ZENTRIX\\GlobalRanks;
 
-use XF\AddOn\AbstractSetup;
-use XF\Db\Schema\Alter;
-use XF\Db\Schema\Create;
-use ZENTRIX\GlobalRanks\Setup\RankCatalog;
+use XF\\AddOn\\AbstractSetup;
+use XF\\Db\\Schema\\Alter;
+use XF\\Db\\Schema\\Create;
+use ZENTRIX\\GlobalRanks\\Setup\\RankCatalog;
 
 class Setup extends AbstractSetup
 {
@@ -32,9 +32,9 @@ class Setup extends AbstractSetup
         });
 
         $this->createRankUserTable();
-
         $this->createRankLogTable();
         RankCatalog::seed($sm);
+        $this->ensureAdminNavigation();
     }
 
     public function upgrade(array $stepParams = [])
@@ -43,6 +43,37 @@ class Setup extends AbstractSetup
         $this->createRankUserTable();
         $this->createRankLogTable();
         RankCatalog::seed($this->schemaManager());
+        $this->ensureAdminNavigation();
+    }
+
+    protected function ensureAdminNavigation()
+    {
+        $em = \\XF::em();
+
+        if ($em->find('XF:AdminNavigation', 'zentrixGlobalRanks'))
+        {
+            return;
+        }
+
+        if (!$em->find('XF:AdminNavigation', 'tools'))
+        {
+            return;
+        }
+
+        $navigation = $em->create('XF:AdminNavigation');
+        $navigation->bulkSet([
+            'navigation_id' => 'zentrixGlobalRanks',
+            'parent_navigation_id' => 'tools',
+            'display_order' => 900,
+            'link' => 'zentrix-ranks',
+            'icon' => '',
+            'admin_permission_id' => '',
+            'debug_only' => 0,
+            'development_only' => 0,
+            'hide_no_children' => 0,
+            'addon_id' => 'ZENTRIX/GlobalRanks'
+        ]);
+        $navigation->save();
     }
 
     protected function createRankUserTable()
