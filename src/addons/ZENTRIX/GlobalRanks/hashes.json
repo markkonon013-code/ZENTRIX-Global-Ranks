@@ -13,5 +13,5 @@
     "src/addons/ZENTRIX/GlobalRanks/Entity/Rank.php": "6730347d7b0986d3eb7c2800b39e85e42297b6b3fbab5f8bbe425de0db1e085e",
     "src/addons/ZENTRIX/GlobalRanks/Repository/Rank.php": "b8d937b595e7e5748edad3394449464fcda7b37b191d9e43f0261a228d48286e",
     "src/addons/ZENTRIX/GlobalRanks/Service/RankManager.php": "762739c1289abdb30eff71f61e2059ef0268c183806023eab740f8751fd724c1",
-    "src/addons/ZENTRIX/GlobalRanks/Setup/RankCatalog.php": "de162b610798029466fe17fb2058a9f951f1b0851c3c9327f6de496eda6a9ec5"
+    "src/addons/ZENTRIX/GlobalRanks/Setup/RankCatalog.php": "f529b02f0fa4a20fb47f781b45612699e96973ee"
 }
