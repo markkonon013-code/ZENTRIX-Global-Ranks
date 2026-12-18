@@ -19,6 +19,9 @@ class Rank extends \XF\Mvc\Entity\Entity
             'department' => ['type' => self::STR, 'default' => '', 'maxLength' => 50],
             'display_order' => ['type' => self::UINT, 'default' => 0],
             'css_class' => ['type' => self::STR, 'default' => '', 'maxLength' => 75],
+            'description' => ['type' => self::STR, 'default' => '', 'maxLength' => 500],
+            'color' => ['type' => self::STR, 'default' => '#5B8CFF', 'maxLength' => 7],
+            'banner_url' => ['type' => self::STR, 'default' => '', 'maxLength' => 500],
             'is_active' => ['type' => self::BOOL, 'default' => true],
             'created_date' => ['type' => self::UINT, 'default' => 0]
         ];
