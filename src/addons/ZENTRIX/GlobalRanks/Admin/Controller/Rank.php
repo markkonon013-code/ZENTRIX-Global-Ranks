@@ -18,6 +18,12 @@ class Rank extends AbstractController
         ]);
     }
 
+    public function actionLog()
+    {
+        $logs = \\XF::db()->fetchAll('SELECT * FROM xf_zentrix_rank_log ORDER BY log_date DESC, log_id DESC LIMIT 100');
+        return $this->view('XF:Empty', 'zentrix_globalranks_log', ['logs' => $logs]);
+    }
+
     public function actionAssign()
     {
         $ranks = $this->repository('ZENTRIX\\GlobalRanks:Rank')->findRanksForList()->fetch();
