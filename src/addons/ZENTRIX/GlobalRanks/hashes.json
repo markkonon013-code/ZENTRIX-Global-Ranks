@@ -3,7 +3,7 @@
     "src/addons/ZENTRIX/GlobalRanks/Setup.php": "a839ed9d2381ae8f5cae26c7aa7ca839775ad97342f13c29e2d796d0758c0377",
     "src/addons/ZENTRIX/GlobalRanks/README-RU.md": "4a0c465277354d820bfbf8c291c1299b48f1384fa46e297ed244706ebd69d043",
     "src/addons/ZENTRIX/GlobalRanks/Entity/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "src/addons/ZENTRIX/GlobalRanks/_data/templates.xml": "f8636970528961f80f5fa4c2ebcae62da282a4c5c0e2f53a81fcc563c3361998",
+    "src/addons/ZENTRIX/GlobalRanks/_data/templates.xml": "1a5e7bc84e10e3dc2e456578a2f02b868bf28b6c8a0119068478f12b23ea5d4d",
     "src/addons/ZENTRIX/GlobalRanks/_data/routes.xml": "76cf1a048f4e01fc0cb88141c916a02e4c145fabac96b8ce05b23e90d5802260",
     "src/addons/ZENTRIX/GlobalRanks/_data/admin_navigation.xml": "b3ffb738495df1ffe8e4acb3c6e97c9633567211e0038d4e8dd7bf3ae7f43d75",
     "src/addons/ZENTRIX/GlobalRanks/Service/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -17,5 +17,7 @@
     "src/addons/ZENTRIX/GlobalRanks/Listener.php": "60a3fcb8ba823ea71165a219e5dec9d56f59066cf93d9ded46192a9951f1ff47",
     "src/addons/ZENTRIX/GlobalRanks/_data/code_event_listeners.xml": "3856b776871e2c093ad6a0bb4ba92e73779df354064f5bf9ada557786c807e50",
     "src/addons/ZENTRIX/GlobalRanks/_data/template_modifications.xml": "22466d05f2b971cf216e329ec05dabf5687439f220a9c5e249ec3345f68c4698",
-    "src/addons/ZENTRIX/GlobalRanks/Entity/RankUser.php": "b13f3f4e53b36ef07f9afa9429375ebec04815208db868e1cc4cb14af47e14cc"
+    "src/addons/ZENTRIX/GlobalRanks/Entity/RankUser.php": "b13f3f4e53b36ef07f9afa9429375ebec04815208db868e1cc4cb14af47e14cc",
+    "src/addons/ZENTRIX/GlobalRanks/_data/class_extensions.xml": "403462f5471e06bfcb9ede433d5132b7e914c2507b230c0108084dcbc0d1e601",
+    "src/addons/ZENTRIX/GlobalRanks/XF/Pub/Controller/Thread.php": "87630881b755b2aeca4443bafe291d1c0d5016f8a6a95112946b5b46fde4affa"
 }
