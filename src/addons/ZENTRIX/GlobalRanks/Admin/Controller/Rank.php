@@ -2,6 +2,7 @@
 
 namespace ZENTRIX\GlobalRanks\Admin\Controller;
 
+use XF\Mvc\ParameterBag;
 use XF\Admin\Controller\AbstractController;
 
 class Rank extends AbstractController
