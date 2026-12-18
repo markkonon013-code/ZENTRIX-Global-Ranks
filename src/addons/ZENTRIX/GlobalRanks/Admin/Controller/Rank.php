@@ -111,7 +111,7 @@ class Rank extends AbstractController
             'title' => 'str',
             'rank_code' => 'str',
             'department' => 'str',
-            'display_order' => 'uint',
+            'display_order' => 'int',
             'css_class' => 'str'
         ]);
 
