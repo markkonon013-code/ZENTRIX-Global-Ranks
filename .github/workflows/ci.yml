@@ -84,3 +84,31 @@ jobs:
           if failures:
               raise SystemExit("\n".join(failures))
           PY
+
+  build-xenforo-archive:
+    name: Build XenForo add-on archive
+    runs-on: ubuntu-latest
+    needs: [php-lint, metadata-validation]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build standardized add-on ZIP
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist/upload/src/addons/ZENTRIX
+          mkdir -p dist/upload/src/addons/ZENTRIX/GlobalRanks
+          rsync -a --exclude 'README-RU.md' src/addons/ZENTRIX/GlobalRanks/ dist/upload/src/addons/ZENTRIX/GlobalRanks/
+          cp src/addons/ZENTRIX/GlobalRanks/README-RU.md dist/README-RU.md
+          (cd dist && zip -qr ../ZENTRIX-Global-Ranks-XF.zip upload README-RU.md)
+          unzip -l ZENTRIX-Global-Ranks-XF.zip
+          unzip -Z1 ZENTRIX-Global-Ranks-XF.zip | grep -qx 'upload/src/addons/ZENTRIX/GlobalRanks/addon.json'
+
+      - name: Upload XenForo archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: ZENTRIX-Global-Ranks-XF
+          path: ZENTRIX-Global-Ranks-XF.zip
+          if-no-files-found: error
+          retention-days: 14
