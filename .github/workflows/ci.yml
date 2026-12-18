@@ -35,7 +35,7 @@ jobs:
           done < <(find src/addons/ZENTRIX/GlobalRanks -type f -name '*.php' -print0)
 
   metadata-validation:
-    name: JSON and XML validation
+    name: JSON, XML and add-on hash validation
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -59,4 +59,28 @@ jobs:
           for path in files:
               ET.parse(path)
               print(f"OK: {path}")
+          PY
+
+      - name: Validate add-on SHA-256 manifest
+        run: |
+          python - <<'PY'
+          import hashlib
+          import json
+          import pathlib
+
+          manifest = pathlib.Path("src/addons/ZENTRIX/GlobalRanks/hashes.json")
+          hashes = json.loads(manifest.read_text(encoding="utf-8"))
+          failures = []
+          for relative_path, expected in hashes.items():
+              path = pathlib.Path(relative_path)
+              if not path.is_file():
+                  failures.append(f"Missing file: {relative_path}")
+                  continue
+              actual = hashlib.sha256(path.read_bytes()).hexdigest()
+              if actual != expected:
+                  failures.append(f"Hash mismatch: {relative_path} (expected {expected}, got {actual})")
+              else:
+                  print(f"OK: {relative_path}")
+          if failures:
+              raise SystemExit("\n".join(failures))
           PY
