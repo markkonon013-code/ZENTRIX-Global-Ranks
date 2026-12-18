@@ -18,6 +18,55 @@ class Rank extends AbstractController
         ]);
     }
 
+    public function actionAssign()
+    {
+        $ranks = $this->repository('ZENTRIX\\GlobalRanks:Rank')->findRanksForList()->fetch();
+        if ($this->isPost())
+        {
+            $this->assertPostOnly();
+            $rankId = $this->filter('rank_id', 'uint');
+            $userId = $this->filter('target_user_id', 'uint');
+            $reason = $this->filter('reason', 'str');
+            $rank = $this->repository('ZENTRIX\\GlobalRanks:Rank')->findRankById($rankId)->fetchOne();
+            if (!$rank)
+            {
+                return $this->notFound();
+            }
+            try
+            {
+                $this->service('ZENTRIX\\GlobalRanks:RankManager')->assignRankToUser($userId, $rank, (int)\\XF::visitor()->user_id, $reason);
+            }
+            catch (\\InvalidArgumentException $e)
+            {
+                return $this->error($e->getMessage());
+            }
+            return $this->redirect($this->buildLink('zentrix-ranks'));
+        }
+        return $this->view('XF:Empty', 'zentrix_globalranks_assign', ['ranks' => $ranks]);
+    }
+
+    public function actionUnassign()
+    {
+        $this->assertPostOnly();
+        $rankId = $this->filter('rank_id', 'uint');
+        $userId = $this->filter('target_user_id', 'uint');
+        $reason = $this->filter('reason', 'str');
+        $rank = $this->repository('ZENTRIX\\GlobalRanks:Rank')->findRankById($rankId)->fetchOne();
+        if (!$rank)
+        {
+            return $this->notFound();
+        }
+        try
+        {
+            $this->service('ZENTRIX\\GlobalRanks:RankManager')->removeRankFromUser($userId, $rank, (int)\\XF::visitor()->user_id, $reason);
+        }
+        catch (\\InvalidArgumentException $e)
+        {
+            return $this->error($e->getMessage());
+        }
+        return $this->redirect($this->buildLink('zentrix-ranks'));
+    }
+
     public function actionAdd()
     {
         if ($this->isPost())
