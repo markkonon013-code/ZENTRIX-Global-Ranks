@@ -33,8 +33,20 @@ class RankManager extends \XF\Service\AbstractService
 
     public function deleteRank(Rank $rank)
     {
-        \XF::db()->delete('xf_zentrix_rank_user', 'rank_id = ?', $rank->rank_id);
-        $rank->delete();
+        $db = \XF::db();
+        $db->beginTransaction();
+
+        try
+        {
+            $db->delete('xf_zentrix_rank_user', 'rank_id = ?', $rank->rank_id);
+            $rank->delete();
+            $db->commit();
+        }
+        catch (\Throwable $e)
+        {
+            $db->rollback();
+            throw $e;
+        }
     }
 
     protected function normalizeInput(array $input, $includeStatus = false)
@@ -45,7 +57,7 @@ class RankManager extends \XF\Service\AbstractService
         $cssClass = trim((string)($input['css_class'] ?? ''));
         $displayOrder = (int)($input['display_order'] ?? 0);
 
-        if ($title === '' || strlen($title) > 100)
+        if ($title === '' || mb_strlen($title, 'UTF-8') > 100)
         {
             throw new \InvalidArgumentException('Название ранга обязательно и не должно превышать 100 символов.');
         }
@@ -55,7 +67,7 @@ class RankManager extends \XF\Service\AbstractService
             throw new \InvalidArgumentException('Код ранга должен содержать 2–50 символов: латиницу, цифры, дефис или подчёркивание.');
         }
 
-        if (strlen($department) > 50)
+        if (mb_strlen($department, 'UTF-8') > 50)
         {
             throw new \InvalidArgumentException('Название подразделения не должно превышать 50 символов.');
         }
@@ -88,8 +100,8 @@ class RankManager extends \XF\Service\AbstractService
 
     protected function assertUniqueCode($rankCode, $ignoreRankId = 0)
     {
-        $existing = \XF::finder('ZENTRIX\GlobalRanks:Rank')
-            ->where('rank_code', $rankCode)
+        $existing = \XF::repository('ZENTRIX\GlobalRanks:Rank')
+            ->findRankByCode($rankCode)
             ->fetchOne();
 
         if ($existing && (int)$existing->rank_id !== (int)$ignoreRankId)
