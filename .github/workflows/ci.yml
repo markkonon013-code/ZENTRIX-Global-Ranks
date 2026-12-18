@@ -85,6 +85,33 @@ jobs:
               raise SystemExit("\n".join(failures))
           PY
 
+      - name: Validate complete add-on hash coverage
+        run: |
+          python - <<'PY'
+          import json
+          import pathlib
+
+          base = pathlib.Path("src/addons/ZENTRIX/GlobalRanks")
+          manifest = json.loads((base / "hashes.json").read_text(encoding="utf-8"))
+          expected = {
+              path.as_posix()
+              for path in base.rglob("*")
+              if path.is_file() and path.name != "hashes.json"
+          }
+          declared = set(manifest)
+          missing = sorted(expected - declared)
+          stale = sorted(declared - expected)
+          if missing or stale:
+              if missing:
+                  print("Files missing from hashes.json:")
+                  print("\\n".join(missing))
+              if stale:
+                  print("Manifest entries without files:")
+                  print("\\n".join(stale))
+              raise SystemExit(1)
+          print(f"OK: all {len(expected)} add-on files are covered by hashes.json")
+          PY
+
   build-xenforo-archive:
     name: Build XenForo add-on archive
     runs-on: ubuntu-latest
