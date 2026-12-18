@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <templates>
-    <template type="admin" title="zentrix_globalranks_list" version_id="1010070" version_string="1.1.0"><![CDATA[
+    <template type="admin" title="zentrix_globalranks_list" version_id="1020070" version_string="1.2.0"><![CDATA[
 <xf:title>ZENTRIX Global Ranks</xf:title>
 <xf:pageaction>
     <xf:button href="{{ link('zentrix-ranks/log') }}" icon="history">Журнал действий</xf:button>
@@ -44,7 +44,7 @@
     </div>
 </div>
     ]]></template>
-    <template type="admin" title="zentrix_globalranks_edit" version_id="1010070" version_string="1.1.0"><![CDATA[
+    <template type="admin" title="zentrix_globalranks_edit" version_id="1020070" version_string="1.2.0"><![CDATA[
 <xf:title><xf:if is="$mode == 'add'">Создать ранг<xf:else />Редактировать ранг</xf:if></xf:title>
 
 <xf:form action="" class="block">
@@ -66,7 +66,7 @@
     </div>
 </xf:form>
     ]]></template>
-    <template type="admin" title="zentrix_globalranks_assign" version_id="1010070" version_string="1.1.0"><![CDATA[
+    <template type="admin" title="zentrix_globalranks_assign" version_id="1020070" version_string="1.2.0"><![CDATA[
 <xf:title>Управление назначениями рангов</xf:title>
 <div class="block">
     <div class="block-container">
@@ -103,7 +103,7 @@
     </div>
 </div>
     ]]></template>
-    <template type="admin" title="zentrix_globalranks_log" version_id="1010070" version_string="1.1.0"><![CDATA[
+    <template type="admin" title="zentrix_globalranks_log" version_id="1020070" version_string="1.2.0"><![CDATA[
 <xf:title>Журнал действий ZENTRIX Global Ranks</xf:title>
 <div class="block">
     <div class="block-container">
