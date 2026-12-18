@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates>
+    <template type="admin" title="zentrix_globalranks_list" version_id="1010070" version_string="1.1.0"><![CDATA[
+<xf:title>ZENTRIX Global Ranks</xf:title>
+<xf:pageaction>
+    <xf:button href="{{ link('zentrix-ranks/add') }}" icon="add">Добавить ранг</xf:button>
+</xf:pageaction>
+
+<div class="block">
+    <div class="block-container">
+        <div class="block-header">Список рангов</div>
+        <div class="block-body">
+            <xf:if is="$ranks">
+                <xf:foreach loop="$ranks" value="$rank">
+                    <div class="block-row">
+                        <div class="contentRow">
+                            <div class="contentRow-main">
+                                <strong>{$rank.title}</strong>
+                                <div class="contentRow-lesser">
+                                    Код: {$rank.rank_code} · Подразделение: {$rank.department}
+                                    · Приоритет: {$rank.display_order}
+                                    · CSS: {$rank.css_class}
+                                </div>
+                                <div class="contentRow-lesser">
+                                    Статус: <xf:if is="$rank.is_active">Активен<xf:else />Отключён</xf:if>
+                                </div>
+                            </div>
+                            <div class="contentRow-extra">
+                                <xf:button href="{{ link('zentrix-ranks/edit', '', {'rank_id': $rank.rank_id}) }}" size="small">Изменить</xf:button>
+                                <xf:form action="{{ link('zentrix-ranks/delete') }}" class="inlineBlock">
+                                    <xf:hiddenval name="rank_id" value="{$rank.rank_id}" />
+                                    <xf:button type="submit" size="small" icon="delete" data-xf-click="overlay">Удалить</xf:button>
+                                </xf:form>
+                            </div>
+                        </div>
+                    </div>
+                </xf:foreach>
+            <xf:else />
+                <div class="blockMessage">Ранги пока не созданы. Нажми «Добавить ранг», чтобы создать первый.</div>
+            </xf:if>
+        </div>
+    </div>
+</div>
+    ]]></template>
+    <template type="admin" title="zentrix_globalranks_edit" version_id="1010070" version_string="1.1.0"><![CDATA[
+<xf:title><xf:if is="$mode == 'add'">Создать ранг<xf:else />Редактировать ранг</xf:if></xf:title>
+
+<xf:form action="" class="block">
+    <div class="block-container">
+        <div class="block-body">
+            <xf:textboxrow name="title" value="{$rank.title}" label="Название ранга" required="true" maxlength="100" />
+            <xf:textboxrow name="rank_code" value="{$rank.rank_code}" label="Код ранга" required="true" maxlength="50" />
+            <xf:textboxrow name="department" value="{$rank.department}" label="Подразделение" maxlength="50" />
+            <xf:numberboxrow name="display_order" value="{$rank.display_order}" label="Приоритет отображения" />
+            <xf:textboxrow name="css_class" value="{$rank.css_class}" label="CSS-класс" maxlength="75" />
+            <xf:if is="$mode == 'edit'">
+                <xf:radiorow name="is_active" value="{$rank.is_active}" label="Статус">
+                    <xf:option value="1">Активен</xf:option>
+                    <xf:option value="0">Отключён</xf:option>
+                </xf:radiorow>
+            </xf:if>
+        </div>
+        <xf:submitrow submit="Сохранить" />
+    </div>
+</xf:form>
+    ]]></template>
+</templates>
