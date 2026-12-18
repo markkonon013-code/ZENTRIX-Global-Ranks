@@ -126,7 +126,7 @@ jobs:
           set -euo pipefail
           mkdir -p dist/upload/src/addons/ZENTRIX
           mkdir -p dist/upload/src/addons/ZENTRIX/GlobalRanks
-          rsync -a --exclude 'README-RU.md' src/addons/ZENTRIX/GlobalRanks/ dist/upload/src/addons/ZENTRIX/GlobalRanks/
+          rsync -a src/addons/ZENTRIX/GlobalRanks/ dist/upload/src/addons/ZENTRIX/GlobalRanks/
           cp src/addons/ZENTRIX/GlobalRanks/README-RU.md dist/README-RU.md
           (cd dist && zip -qr ../ZENTRIX-Global-Ranks-XF.zip upload README-RU.md)
           unzip -l ZENTRIX-Global-Ranks-XF.zip
