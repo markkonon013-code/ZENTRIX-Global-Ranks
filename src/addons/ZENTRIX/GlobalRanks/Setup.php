@@ -35,16 +35,44 @@ class Setup extends AbstractSetup
             $table->addPrimaryKey(['user_id', 'rank_id']);
             $table->addKey('rank_id');
         });
+
+        $this->createRankLogTable();
     }
 
     public function upgrade(array $stepParams = [])
     {
-        // Future schema upgrades are handled here.
+        $this->createRankLogTable();
+    }
+
+    protected function createRankLogTable()
+    {
+        $sm = $this->schemaManager();
+        if ($sm->tableExists('xf_zentrix_rank_log'))
+        {
+            return;
+        }
+
+        $sm->createTable('xf_zentrix_rank_log', function (Create $table)
+        {
+            $table->addColumn('log_id', 'int')->unsigned()->autoIncrement();
+            $table->addColumn('target_user_id', 'int')->unsigned()->setDefault(0);
+            $table->addColumn('rank_id', 'int')->unsigned()->setDefault(0);
+            $table->addColumn('rank_title', 'varchar', 100)->setDefault('');
+            $table->addColumn('rank_code', 'varchar', 50)->setDefault('');
+            $table->addColumn('action', 'varchar', 30);
+            $table->addColumn('performed_by', 'int')->unsigned()->setDefault(0);
+            $table->addColumn('log_date', 'int')->unsigned()->setDefault(0);
+            $table->addColumn('reason', 'varchar', 255)->setDefault('');
+            $table->addPrimaryKey('log_id');
+            $table->addKey(['target_user_id', 'log_date']);
+            $table->addKey(['rank_id', 'log_date']);
+        });
     }
 
     public function uninstall(array $stepParams = [])
     {
         $sm = $this->schemaManager();
+        $sm->dropTable('xf_zentrix_rank_log');
         $sm->dropTable('xf_zentrix_rank_user');
         $sm->dropTable('xf_zentrix_rank');
     }
