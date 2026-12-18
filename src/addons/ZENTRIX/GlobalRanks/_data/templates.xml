@@ -141,36 +141,50 @@
     ]]></template>
     <template type="public" title="zentrix_globalranks_macros" version_id="1030070" version_string="1.3.0"><![CDATA[
 <xf:macro name="rank_list" arg-user="!" arg-location="!">
-    <xf:if is="$user.ZentrixRankAssignments">
-        <div class="block">
-            <div class="block-container">
-                <div class="block-minorHeader">Ранги ZENTRIX</div>
-                <div class="block-body">
-                    <xf:foreach loop="$user.ZentrixRankAssignments" value="$assignment">
-                        <xf:if is="$assignment.Rank && $assignment.Rank.is_active">
-                            <div class="block-row">
-                                <div class="contentRow">
-                                    <xf:if is="$assignment.Rank.banner_url">
-                                        <div class="contentRow-figure">
-                                            <img src="{$assignment.Rank.banner_url}" alt="{$assignment.Rank.title}" style="max-width: 180px; height: auto;" />
-                                        </div>
-                                    </xf:if>
-                                    <div class="contentRow-main">
-                                        <strong style="color: {$assignment.Rank.color};">{$assignment.Rank.title}</strong>
-                                        <div class="contentRow-lesser">
-                                            {$assignment.Rank.department}
-                                            <xf:if is="$assignment.Rank.description">
-                                                · {$assignment.Rank.description}
-                                            </xf:if>
+    <xf:if is="$location == 'post'">
+        <xf:if is="$user.ZentrixRankAssignments">
+            <div class="contentRow-lesser zentrixRankList zentrixRankList--post">
+                <xf:foreach loop="$user.ZentrixRankAssignments" value="$assignment">
+                    <xf:if is="$assignment.Rank && $assignment.Rank.is_active">
+                        <span class="label" style="color: {$assignment.Rank.color}; border-color: {$assignment.Rank.color};">
+                            {$assignment.Rank.title}
+                        </span>
+                    </xf:if>
+                </xf:foreach>
+            </div>
+        </xf:if>
+    <xf:else />
+        <xf:if is="$user.ZentrixRankAssignments">
+            <div class="block">
+                <div class="block-container">
+                    <div class="block-minorHeader">Ранги ZENTRIX</div>
+                    <div class="block-body">
+                        <xf:foreach loop="$user.ZentrixRankAssignments" value="$assignment">
+                            <xf:if is="$assignment.Rank && $assignment.Rank.is_active">
+                                <div class="block-row">
+                                    <div class="contentRow">
+                                        <xf:if is="$assignment.Rank.banner_url">
+                                            <div class="contentRow-figure">
+                                                <img src="{$assignment.Rank.banner_url}" alt="{$assignment.Rank.title}" style="max-width: 180px; height: auto;" />
+                                            </div>
+                                        </xf:if>
+                                        <div class="contentRow-main">
+                                            <strong style="color: {$assignment.Rank.color};">{$assignment.Rank.title}</strong>
+                                            <div class="contentRow-lesser">
+                                                {$assignment.Rank.department}
+                                                <xf:if is="$assignment.Rank.description">
+                                                    · {$assignment.Rank.description}
+                                                </xf:if>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-                        </xf:if>
-                    </xf:foreach>
+                            </xf:if>
+                        </xf:foreach>
+                    </div>
                 </div>
             </div>
-        </div>
+        </xf:if>
     </xf:if>
 </xf:macro>
     ]]></template>
