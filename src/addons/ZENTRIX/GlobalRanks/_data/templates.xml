@@ -21,7 +21,9 @@
                                 <div class="contentRow-lesser">
                                     Код: {$rank.rank_code} · Подразделение: {$rank.department}
                                     · Приоритет: {$rank.display_order}
-                                    · CSS: {$rank.css_class}
+                                    · CSS: {$rank.css_class} · Цвет: {$rank.color}
+                                    <xf:if is="$rank.description"><div>{$rank.description}</div></xf:if>
+                                    <xf:if is="$rank.banner_url"><div>Баннер: {$rank.banner_url}</div></xf:if>
                                 </div>
                                 <div class="contentRow-lesser">
                                     Статус: <xf:if is="$rank.is_active">Активен<xf:else />Отключён</xf:if>
@@ -55,6 +57,9 @@
             <xf:textboxrow name="department" value="{$rank.department}" label="Подразделение" maxlength="50" />
             <xf:numberboxrow name="display_order" value="{$rank.display_order}" label="Приоритет отображения" />
             <xf:textboxrow name="css_class" value="{$rank.css_class}" label="CSS-класс" maxlength="75" />
+            <xf:textboxrow name="color" value="{$rank.color}" label="Цвет (HEX)" maxlength="7" hint="Например, #5B8CFF" />
+            <xf:textboxrow name="banner_url" value="{$rank.banner_url}" label="HTTPS-ссылка на баннер" maxlength="500" />
+            <xf:textboxrow name="description" value="{$rank.description}" label="Описание" maxlength="500" />
             <xf:if is="$mode == 'edit'">
                 <xf:radiorow name="is_active" value="{$rank.is_active}" label="Статус">
                     <xf:option value="1">Активен</xf:option>
