@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <templates>
-    <template type="admin" title="zentrix_globalranks_list" version_id="1010070" version_string="1.1.0"><![CDATA[
+    <template type="admin" title="zentrix_globalranks_list" version_id="1030070" version_string="1.3.0"><![CDATA[
 <xf:title>ZENTRIX Global Ranks</xf:title>
 <xf:pageaction>
+    <xf:button href="{{ link('zentrix-ranks/log') }}" icon="history">Журнал действий</xf:button>
+    <xf:button href="{{ link('zentrix-ranks/assign') }}" icon="add">Назначить ранг</xf:button>
     <xf:button href="{{ link('zentrix-ranks/add') }}" icon="add">Добавить ранг</xf:button>
 </xf:pageaction>
 
@@ -19,7 +21,9 @@
                                 <div class="contentRow-lesser">
                                     Код: {$rank.rank_code} · Подразделение: {$rank.department}
                                     · Приоритет: {$rank.display_order}
-                                    · CSS: {$rank.css_class}
+                                    · CSS: {$rank.css_class} · Цвет: {$rank.color}
+                                    <xf:if is="$rank.description"><div>{$rank.description}</div></xf:if>
+                                    <xf:if is="$rank.banner_url"><div>Баннер: {$rank.banner_url}</div></xf:if>
                                 </div>
                                 <div class="contentRow-lesser">
                                     Статус: <xf:if is="$rank.is_active">Активен<xf:else />Отключён</xf:if>
@@ -29,7 +33,7 @@
                                 <xf:button href="{{ link('zentrix-ranks/edit', '', {'rank_id': $rank.rank_id}) }}" size="small">Изменить</xf:button>
                                 <xf:form action="{{ link('zentrix-ranks/delete') }}" class="inlineBlock">
                                     <xf:hiddenval name="rank_id" value="{$rank.rank_id}" />
-                                    <xf:button type="submit" size="small" icon="delete" data-xf-click="overlay">Удалить</xf:button>
+                                    <xf:button type="submit" size="small" icon="delete" data-xf-click="confirm" data-xf-confirm="Удалить этот ранг? Все назначения этого ранга также будут удалены.">Удалить</xf:button>
                                 </xf:form>
                             </div>
                         </div>
@@ -42,7 +46,7 @@
     </div>
 </div>
     ]]></template>
-    <template type="admin" title="zentrix_globalranks_edit" version_id="1010070" version_string="1.1.0"><![CDATA[
+    <template type="admin" title="zentrix_globalranks_edit" version_id="1030070" version_string="1.3.0"><![CDATA[
 <xf:title><xf:if is="$mode == 'add'">Создать ранг<xf:else />Редактировать ранг</xf:if></xf:title>
 
 <xf:form action="" class="block">
@@ -53,6 +57,9 @@
             <xf:textboxrow name="department" value="{$rank.department}" label="Подразделение" maxlength="50" />
             <xf:numberboxrow name="display_order" value="{$rank.display_order}" label="Приоритет отображения" />
             <xf:textboxrow name="css_class" value="{$rank.css_class}" label="CSS-класс" maxlength="75" />
+            <xf:textboxrow name="color" value="{$rank.color}" label="Цвет (HEX)" maxlength="7" hint="Например, #5B8CFF" />
+            <xf:textboxrow name="banner_url" value="{$rank.banner_url}" label="HTTPS-ссылка на баннер" maxlength="500" />
+            <xf:textboxrow name="description" value="{$rank.description}" label="Описание" maxlength="500" />
             <xf:if is="$mode == 'edit'">
                 <xf:radiorow name="is_active" value="{$rank.is_active}" label="Статус">
                     <xf:option value="1">Активен</xf:option>
@@ -63,5 +70,122 @@
         <xf:submitrow submit="Сохранить" />
     </div>
 </xf:form>
+    ]]></template>
+    <template type="admin" title="zentrix_globalranks_assign" version_id="1030070" version_string="1.3.0"><![CDATA[
+<xf:title>Управление назначениями рангов</xf:title>
+<div class="block">
+    <div class="block-container">
+        <div class="block-header">Назначить ранг пользователю</div>
+        <xf:form action="{{ link('zentrix-ranks/assign') }}" class="block">
+            <div class="block-body">
+                <xf:numberboxrow name="target_user_id" label="ID пользователя" required="true" min="1" />
+                <xf:selectrow name="rank_id" label="Ранг" required="true">
+                    <xf:foreach loop="$ranks" value="$rank">
+                        <xf:option value="{$rank.rank_id}">{$rank.title} ({$rank.rank_code})</xf:option>
+                    </xf:foreach>
+                </xf:selectrow>
+                <xf:textboxrow name="reason" label="Причина (необязательно)" maxlength="255" />
+            </div>
+            <xf:submitrow submit="Назначить" />
+        </xf:form>
+    </div>
+</div>
+<div class="block">
+    <div class="block-container">
+        <div class="block-header">Снять ранг с пользователя</div>
+        <xf:form action="{{ link('zentrix-ranks/unassign') }}" class="block">
+            <div class="block-body">
+                <xf:numberboxrow name="target_user_id" label="ID пользователя" required="true" min="1" />
+                <xf:selectrow name="rank_id" label="Ранг" required="true">
+                    <xf:foreach loop="$ranks" value="$rank">
+                        <xf:option value="{$rank.rank_id}">{$rank.title} ({$rank.rank_code})</xf:option>
+                    </xf:foreach>
+                </xf:selectrow>
+                <xf:textboxrow name="reason" label="Причина (необязательно)" maxlength="255" />
+            </div>
+            <xf:submitrow submit="Снять ранг" />
+        </xf:form>
+    </div>
+</div>
+    ]]></template>
+    <template type="admin" title="zentrix_globalranks_log" version_id="1030070" version_string="1.3.0"><![CDATA[
+<xf:title>Журнал действий ZENTRIX Global Ranks</xf:title>
+<div class="block">
+    <div class="block-container">
+        <div class="block-header">Последние 100 действий</div>
+        <div class="block-body">
+            <xf:if is="$logs">
+                <xf:foreach loop="$logs" value="$log">
+                    <div class="block-row">
+                        <div class="contentRow">
+                            <div class="contentRow-main">
+                                <strong>{$log.rank_title}</strong> ({$log.rank_code})
+                                <div class="contentRow-lesser">
+                                    Действие: {$log.action} · Пользователь ID: {$log.target_user_id}
+                                    · Администратор ID: {$log.performed_by}
+                                </div>
+                                <div class="contentRow-lesser">
+                                    Дата: {{ date_time($log.log_date) }}
+                                    <xf:if is="$log.reason"> · Причина: {$log.reason}</xf:if>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </xf:foreach>
+            <xf:else />
+                <div class="blockMessage">Записей пока нет.</div>
+            </xf:if>
+        </div>
+    </div>
+</div>
+    ]]></template>
+    <template type="public" title="zentrix_globalranks_macros" version_id="1030070" version_string="1.3.0"><![CDATA[
+<xf:macro name="rank_list" arg-user="!" arg-location="!">
+    <xf:if is="$location == 'post'">
+        <xf:if is="$user.ZentrixRankAssignments">
+            <div class="contentRow-lesser zentrixRankList zentrixRankList--post">
+                <xf:foreach loop="$user.ZentrixRankAssignments" value="$assignment">
+                    <xf:if is="$assignment.Rank && $assignment.Rank.is_active">
+                        <span class="label" style="color: {$assignment.Rank.color}; border-color: {$assignment.Rank.color};">
+                            {$assignment.Rank.title}
+                        </span>
+                    </xf:if>
+                </xf:foreach>
+            </div>
+        </xf:if>
+    <xf:else />
+        <xf:if is="$user.ZentrixRankAssignments">
+            <div class="block">
+                <div class="block-container">
+                    <div class="block-minorHeader">Ранги ZENTRIX</div>
+                    <div class="block-body">
+                        <xf:foreach loop="$user.ZentrixRankAssignments" value="$assignment">
+                            <xf:if is="$assignment.Rank && $assignment.Rank.is_active">
+                                <div class="block-row">
+                                    <div class="contentRow">
+                                        <xf:if is="$assignment.Rank.banner_url">
+                                            <div class="contentRow-figure">
+                                                <img src="{$assignment.Rank.banner_url}" alt="{$assignment.Rank.title}" style="max-width: 180px; height: auto;" />
+                                            </div>
+                                        </xf:if>
+                                        <div class="contentRow-main">
+                                            <strong style="color: {$assignment.Rank.color};">{$assignment.Rank.title}</strong>
+                                            <div class="contentRow-lesser">
+                                                {$assignment.Rank.department}
+                                                <xf:if is="$assignment.Rank.description">
+                                                    · {$assignment.Rank.description}
+                                                </xf:if>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </xf:if>
+                        </xf:foreach>
+                    </div>
+                </div>
+            </div>
+        </xf:if>
+    </xf:if>
+</xf:macro>
     ]]></template>
 </templates>

@@ -2,22 +2,102 @@
 
 namespace ZENTRIX\GlobalRanks\Admin\Controller;
 
-use XF\Mvc\ParameterBag;
 use XF\Admin\Controller\AbstractController;
+use ZENTRIX\GlobalRanks\Entity\Rank as RankEntity;
 
 class Rank extends AbstractController
 {
     public function actionIndex()
     {
-        $ranks = \XF::db()->fetchAll("
-            SELECT *
-            FROM xf_zentrix_rank
-            ORDER BY department ASC, display_order DESC, rank_id ASC
-        ");
+        $ranks = $this->repository('ZENTRIX\GlobalRanks:Rank')
+            ->findRanksForList()
+            ->fetch();
 
         return $this->view('XF:Empty', 'zentrix_globalranks_list', [
             'ranks' => $ranks
         ]);
+    }
+
+    public function actionLog()
+    {
+        $logs = \XF::db()->fetchAll(
+            'SELECT * FROM xf_zentrix_rank_log ORDER BY log_date DESC, log_id DESC LIMIT 100'
+        );
+
+        return $this->view('XF:Empty', 'zentrix_globalranks_log', ['logs' => $logs]);
+    }
+
+    public function actionAssign()
+    {
+        $ranks = $this->repository('ZENTRIX\GlobalRanks:Rank')
+            ->findRanksForList()
+            ->fetch();
+
+        if ($this->isPost())
+        {
+            $this->assertPostOnly();
+            $rankId = $this->filter('rank_id', 'uint');
+            $userId = $this->filter('target_user_id', 'uint');
+            $reason = $this->filter('reason', 'str');
+            $rank = $this->repository('ZENTRIX\GlobalRanks:Rank')
+                ->findRankById($rankId)
+                ->fetchOne();
+
+            if (!$rank)
+            {
+                return $this->notFound();
+            }
+
+            try
+            {
+                $this->service('ZENTRIX\GlobalRanks:RankManager')->assignRankToUser(
+                    $userId,
+                    $rank,
+                    (int)\XF::visitor()->user_id,
+                    $reason
+                );
+            }
+            catch (\InvalidArgumentException $e)
+            {
+                return $this->error($e->getMessage());
+            }
+
+            return $this->redirect($this->buildLink('zentrix-ranks'));
+        }
+
+        return $this->view('XF:Empty', 'zentrix_globalranks_assign', ['ranks' => $ranks]);
+    }
+
+    public function actionUnassign()
+    {
+        $this->assertPostOnly();
+        $rankId = $this->filter('rank_id', 'uint');
+        $userId = $this->filter('target_user_id', 'uint');
+        $reason = $this->filter('reason', 'str');
+        $rank = $this->repository('ZENTRIX\GlobalRanks:Rank')
+            ->findRankById($rankId)
+            ->fetchOne();
+
+        if (!$rank)
+        {
+            return $this->notFound();
+        }
+
+        try
+        {
+            $this->service('ZENTRIX\GlobalRanks:RankManager')->removeRankFromUser(
+                $userId,
+                $rank,
+                (int)\XF::visitor()->user_id,
+                $reason
+            );
+        }
+        catch (\InvalidArgumentException $e)
+        {
+            return $this->error($e->getMessage());
+        }
+
+        return $this->redirect($this->buildLink('zentrix-ranks'));
     }
 
     public function actionAdd()
@@ -25,25 +105,16 @@ class Rank extends AbstractController
         if ($this->isPost())
         {
             $this->assertPostOnly();
-            $input = $this->filter([
-                'title' => 'str',
-                'rank_code' => 'str',
-                'department' => 'str',
-                'display_order' => 'uint',
-                'css_class' => 'str'
-            ]);
+            $input = $this->filterRankInput(false);
 
-            $input = $this->validateRankInput($input);
-
-            \XF::db()->insert('xf_zentrix_rank', [
-                'title' => $input['title'],
-                'rank_code' => $input['rank_code'],
-                'department' => $input['department'],
-                'display_order' => $input['display_order'],
-                'css_class' => $input['css_class'],
-                'is_active' => 1,
-                'created_date' => \XF::$time
-            ]);
+            try
+            {
+                $this->service('ZENTRIX\GlobalRanks:RankManager')->createRank($input);
+            }
+            catch (\InvalidArgumentException $e)
+            {
+                return $this->error($e->getMessage());
+            }
 
             return $this->redirect($this->buildLink('zentrix-ranks'));
         }
@@ -56,6 +127,9 @@ class Rank extends AbstractController
                 'department' => '',
                 'display_order' => 0,
                 'css_class' => '',
+                'description' => '',
+                'color' => '#5B8CFF',
+                'banner_url' => '',
                 'is_active' => 1
             ],
             'mode' => 'add'
@@ -65,10 +139,10 @@ class Rank extends AbstractController
     public function actionEdit()
     {
         $rankId = $this->filter('rank_id', 'uint');
-        $rank = \XF::db()->fetchRow(
-            'SELECT * FROM xf_zentrix_rank WHERE rank_id = ?',
-            $rankId
-        );
+        /** @var RankEntity|null $rank */
+        $rank = $this->repository('ZENTRIX\GlobalRanks:Rank')
+            ->findRankById($rankId)
+            ->fetchOne();
 
         if (!$rank)
         {
@@ -78,25 +152,16 @@ class Rank extends AbstractController
         if ($this->isPost())
         {
             $this->assertPostOnly();
-            $input = $this->filter([
-                'title' => 'str',
-                'rank_code' => 'str',
-                'department' => 'str',
-                'display_order' => 'uint',
-                'css_class' => 'str',
-                'is_active' => 'uint'
-            ]);
+            $input = $this->filterRankInput(true);
 
-            $input = $this->validateRankInput($input);
-
-            \XF::db()->update('xf_zentrix_rank', [
-                'title' => $input['title'],
-                'rank_code' => $input['rank_code'],
-                'department' => $input['department'],
-                'display_order' => $input['display_order'],
-                'css_class' => $input['css_class'],
-                'is_active' => $input['is_active'] ? 1 : 0
-            ], 'rank_id = ' . \XF::db()->quote($rankId));
+            try
+            {
+                $this->service('ZENTRIX\GlobalRanks:RankManager')->updateRank($rank, $input);
+            }
+            catch (\InvalidArgumentException $e)
+            {
+                return $this->error($e->getMessage());
+            }
 
             return $this->redirect($this->buildLink('zentrix-ranks'));
         }
@@ -111,39 +176,36 @@ class Rank extends AbstractController
     {
         $this->assertPostOnly();
         $rankId = $this->filter('rank_id', 'uint');
+        $rank = $this->repository('ZENTRIX\GlobalRanks:Rank')
+            ->findRankById($rankId)
+            ->fetchOne();
 
-        \XF::db()->delete('xf_zentrix_rank_user', 'rank_id = ?', $rankId);
-        \XF::db()->delete('xf_zentrix_rank', 'rank_id = ?', $rankId);
+        if (!$rank)
+        {
+            return $this->notFound();
+        }
+
+        $this->service('ZENTRIX\GlobalRanks:RankManager')->deleteRank($rank);
 
         return $this->redirect($this->buildLink('zentrix-ranks'));
     }
 
-    protected function validateRankInput(array $input): array
+    protected function filterRankInput($includeStatus)
     {
-        $input['title'] = trim($input['title']);
-        $input['rank_code'] = strtoupper(trim($input['rank_code']));
-        $input['department'] = trim($input['department']);
-        $input['css_class'] = trim($input['css_class']);
+        $input = $this->filter([
+            'title' => 'str',
+            'rank_code' => 'str',
+            'department' => 'str',
+            'display_order' => 'int',
+            'css_class' => 'str',
+            'description' => 'str',
+            'color' => 'str',
+            'banner_url' => 'str'
+        ]);
 
-        if ($input['title'] === '')
+        if ($includeStatus)
         {
-            throw new \XF\Mvc\Reply\Exception(
-                $this->error('Укажи название ранга.')
-            );
-        }
-
-        if (!preg_match('/^[A-Z0-9_-]{2,50}$/', $input['rank_code']))
-        {
-            throw new \XF\Mvc\Reply\Exception(
-                $this->error('Код: от 2 до 50 символов, только латиница, цифры, дефис и подчёркивание.')
-            );
-        }
-
-        if (strlen($input['css_class']) > 75)
-        {
-            throw new \XF\Mvc\Reply\Exception(
-                $this->error('CSS-класс не должен превышать 75 символов.')
-            );
+            $input['is_active'] = $this->filter('is_active', 'uint');
         }
 
         return $input;
