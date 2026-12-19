@@ -1,8 +1,8 @@
 {
     "title": "ZENTRIX Global Ranks",
     "description": "Управление глобальными рангами ZENTRIX в XenForo.",
-    "version_id": 1030570,
-    "version_string": "1.3.5",
+    "version_id": 1030670,
+    "version_string": "1.3.6",
     "dev": "ZENTRIX",
     "require": {
         "XF": [
