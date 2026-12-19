@@ -12,11 +12,8 @@ class RankCatalog
         }
 
         $db = \XF::db();
-        if ((int)$db->fetchOne('SELECT COUNT(*) FROM xf_zentrix_rank') > 0)
-        {
-            return;
-        }
 
+        // Add only missing built-in ranks. Existing/customized ranks are never overwritten.
         $departments = [
             'leadership' => ['Руководитель', 'Заместитель руководителя', 'Директор направления', 'Куратор отдела', 'Старший координатор', 'Координатор', 'Советник', 'Стажёр руководства'],
             'moderation' => ['Главный модератор', 'Заместитель главного модератора', 'Старший модератор', 'Модератор', 'Младший модератор', 'Специалист по жалобам', 'Контент-модератор', 'Стажёр модерации'],
@@ -34,6 +31,16 @@ class RankCatalog
             foreach ($titles as $index => $title)
             {
                 $code = strtoupper($department) . '_' . str_pad((string)($index + 1), 2, '0', STR_PAD_LEFT);
+
+                $existingRankId = $db->fetchOne(
+                    'SELECT rank_id FROM xf_zentrix_rank WHERE rank_code = ?',
+                    $code
+                );
+                if ($existingRankId)
+                {
+                    continue;
+                }
+
                 $db->insert('xf_zentrix_rank', [
                     'title' => $title,
                     'rank_code' => $code,
