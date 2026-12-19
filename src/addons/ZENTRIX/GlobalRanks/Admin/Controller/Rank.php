@@ -29,9 +29,9 @@ class Rank extends AbstractController
 
     public function actionAssign()
     {
-        $ranks = $this->repository('ZENTRIX\GlobalRanks:Rank')
-            ->findRanksForList()
-            ->fetch();
+        $rankRepo = $this->repository('ZENTRIX\GlobalRanks:Rank');
+        $activeRanks = $rankRepo->findActiveRanksForList()->fetch();
+        $allRanks = $rankRepo->findRanksForList()->fetch();
 
         if ($this->isPost())
         {
@@ -39,9 +39,7 @@ class Rank extends AbstractController
             $rankId = $this->filter('rank_id', 'uint');
             $userId = $this->filter('target_user_id', 'uint');
             $reason = $this->filter('reason', 'str');
-            $rank = $this->repository('ZENTRIX\GlobalRanks:Rank')
-                ->findRankById($rankId)
-                ->fetchOne();
+            $rank = $rankRepo->findRankById($rankId)->fetchOne();
 
             if (!$rank)
             {
@@ -65,7 +63,10 @@ class Rank extends AbstractController
             return $this->redirect($this->buildLink('zentrix-ranks'));
         }
 
-        return $this->view('XF:Empty', 'zentrix_globalranks_assign', ['ranks' => $ranks]);
+        return $this->view('XF:Empty', 'zentrix_globalranks_assign', [
+            'activeRanks' => $activeRanks,
+            'allRanks' => $allRanks
+        ]);
     }
 
     public function actionUnassign()

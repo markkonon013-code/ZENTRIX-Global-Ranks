@@ -80,7 +80,7 @@
             <div class="block-body">
                 <xf:numberboxrow name="target_user_id" label="ID пользователя" required="true" min="1" />
                 <xf:selectrow name="rank_id" label="Ранг" required="true">
-                    <xf:foreach loop="$ranks" value="$rank">
+                    <xf:foreach loop="$activeRanks" value="$rank">
                         <xf:option value="{$rank.rank_id}">{$rank.title} ({$rank.rank_code})</xf:option>
                     </xf:foreach>
                 </xf:selectrow>
@@ -97,7 +97,7 @@
             <div class="block-body">
                 <xf:numberboxrow name="target_user_id" label="ID пользователя" required="true" min="1" />
                 <xf:selectrow name="rank_id" label="Ранг" required="true">
-                    <xf:foreach loop="$ranks" value="$rank">
+                    <xf:foreach loop="$allRanks" value="$rank">
                         <xf:option value="{$rank.rank_id}">{$rank.title} ({$rank.rank_code})</xf:option>
                     </xf:foreach>
                 </xf:selectrow>
