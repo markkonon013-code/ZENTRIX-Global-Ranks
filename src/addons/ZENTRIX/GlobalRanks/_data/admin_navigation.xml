@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <admin_navigation>
-    <navigation navigation_id="zentrixGlobalRanks" parent_navigation_id="tools" display_order="900" link="zentrix-ranks" admin_permission_id="" debug_only="0" hide_no_children="0"/>
+    <navigation navigation_id="zentrixGlobalRanks" parent_navigation_id="tools" display_order="900" link="zentrix-ranks" admin_permission_id="zentrixGlobalRanks" debug_only="0" hide_no_children="0"/>
 </admin_navigation>
