@@ -30,7 +30,8 @@ class Rank extends AbstractController
     public function actionAssign()
     {
         $rankRepo = $this->repository('ZENTRIX\GlobalRanks:Rank');
-        $ranks = $rankRepo->findActiveRanksForList()->fetch();
+        $activeRanks = $rankRepo->findActiveRanksForList()->fetch();
+        $allRanks = $rankRepo->findRanksForList()->fetch();
 
         if ($this->isPost())
         {
@@ -62,7 +63,10 @@ class Rank extends AbstractController
             return $this->redirect($this->buildLink('zentrix-ranks'));
         }
 
-        return $this->view('XF:Empty', 'zentrix_globalranks_assign', ['ranks' => $ranks]);
+        return $this->view('XF:Empty', 'zentrix_globalranks_assign', [
+            'activeRanks' => $activeRanks,
+            'allRanks' => $allRanks
+        ]);
     }
 
     public function actionUnassign()
