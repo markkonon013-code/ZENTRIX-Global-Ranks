@@ -8,6 +8,8 @@
     <modification type="public" template="post_macros" modification_key="zentrix_globalranks_post_author" execution_order="20" enabled="1" action="str_replace">
         <find><![CDATA[<xf:extension name="user_cell">]]></find>
         <replace><![CDATA[<xf:extension name="user_cell">
-            <xf:macro template="zentrix_globalranks_macros" name="rank_list" arg-user="{$post.User}" arg-location="post" />]]></replace>
+            <xf:if is="$post.User">
+                <xf:macro template="zentrix_globalranks_macros" name="rank_list" arg-user="{$post.User}" arg-location="post" />
+            </xf:if>]]></replace>
     </modification>
 </template_modifications>
