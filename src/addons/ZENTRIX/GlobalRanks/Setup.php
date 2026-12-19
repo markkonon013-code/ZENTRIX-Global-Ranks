@@ -50,29 +50,32 @@ class Setup extends AbstractSetup
     {
         $em = \XF::em();
 
-        if ($em->find('XF:AdminNavigation', 'zentrixGlobalRanks'))
+        $navigation = $em->find('XF:AdminNavigation', 'zentrixGlobalRanks');
+
+        if (!$navigation)
         {
-            return;
+            if (!$em->find('XF:AdminNavigation', 'tools'))
+            {
+                return;
+            }
+
+            $navigation = $em->create('XF:AdminNavigation');
+            $navigation->bulkSet([
+                'navigation_id' => 'zentrixGlobalRanks',
+                'parent_navigation_id' => 'tools',
+                'display_order' => 900,
+                'link' => 'zentrix-ranks',
+                'icon' => '',
+                'debug_only' => 0,
+                'development_only' => 0,
+                'hide_no_children' => 0,
+                'addon_id' => 'ZENTRIX/GlobalRanks'
+            ]);
         }
 
-        if (!$em->find('XF:AdminNavigation', 'tools'))
-        {
-            return;
-        }
-
-        $navigation = $em->create('XF:AdminNavigation');
-        $navigation->bulkSet([
-            'navigation_id' => 'zentrixGlobalRanks',
-            'parent_navigation_id' => 'tools',
-            'display_order' => 900,
-            'link' => 'zentrix-ranks',
-            'icon' => '',
-            'admin_permission_id' => '',
-            'debug_only' => 0,
-            'development_only' => 0,
-            'hide_no_children' => 0,
-            'addon_id' => 'ZENTRIX/GlobalRanks'
-        ]);
+        // Also repair existing navigation records created by earlier versions.
+        $navigation->admin_permission_id = 'zentrixGlobalRanks';
+        $navigation->addon_id = 'ZENTRIX/GlobalRanks';
         $navigation->save();
     }
 
