@@ -3,10 +3,16 @@
 namespace ZENTRIX\GlobalRanks\Admin\Controller;
 
 use XF\Admin\Controller\AbstractController;
+use XF\Mvc\ParameterBag;
 use ZENTRIX\GlobalRanks\Entity\Rank as RankEntity;
 
 class Rank extends AbstractController
 {
+    protected function preDispatchController($action, ParameterBag $params)
+    {
+        $this->assertAdminPermission('zentrixGlobalRanks');
+    }
+
     public function actionIndex()
     {
         $ranks = $this->repository('ZENTRIX\GlobalRanks:Rank')
