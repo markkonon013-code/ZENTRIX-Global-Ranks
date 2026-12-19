@@ -18,6 +18,18 @@ class Rank extends Repository
             ->order('rank_id', 'ASC');
     }
 
+    /**
+     * @return Finder
+     */
+    public function findActiveRanksForList()
+    {
+        return $this->finder('ZENTRIX\GlobalRanks:Rank')
+            ->where('is_active', 1)
+            ->order('department', 'ASC')
+            ->order('display_order', 'DESC')
+            ->order('rank_id', 'ASC');
+    }
+
     public function findRankById($rankId)
     {
         return $this->finder('ZENTRIX\GlobalRanks:Rank')
