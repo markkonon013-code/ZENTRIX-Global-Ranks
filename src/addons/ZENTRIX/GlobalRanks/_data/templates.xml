@@ -33,7 +33,7 @@
                                 <xf:button href="{{ link('zentrix-ranks/edit', '', {'rank_id': $rank.rank_id}) }}" size="small">Изменить</xf:button>
                                 <xf:form action="{{ link('zentrix-ranks/delete') }}" class="inlineBlock">
                                     <xf:hiddenval name="rank_id" value="{$rank.rank_id}" />
-                                    <xf:button type="submit" size="small" icon="delete" data-xf-click="overlay">Удалить</xf:button>
+                                    <xf:button type="submit" size="small" icon="delete" data-xf-click="confirm" data-xf-confirm="Удалить этот ранг? Все назначения этого ранга также будут удалены.">Удалить</xf:button>
                                 </xf:form>
                             </div>
                         </div>
